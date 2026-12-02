@@ -677,12 +677,7 @@ static inline void process_interrupts(z80* const z) {
 		}
 	}
 
-	if (z->iff1==0){
-		z->int_pending = 0;
-		return;
-	}
-
-
+	// NMI is accepted independently of IFF1.
 	if (z->nmi_pending) {
 		z->nmi_pending = 0;
 		z->halted = 0;
@@ -690,6 +685,12 @@ static inline void process_interrupts(z80* const z) {
 		inc_r(z);
 		z->cyc += 11;
 		call(z, 0x66);
+		return;
+	}
+
+
+	if (z->iff1==0){
+		z->int_pending = 0;
 		return;
 	}
 

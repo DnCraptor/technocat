@@ -24,8 +24,8 @@ if (EXISTS ${picoVscode})
 endif()
 # ====================================================================================
 set(PICO_BOARD_HEADER_DIRS "${CMAKE_CURRENT_LIST_DIR}/boards")
-set(PICO_BOARD murmulator2 CACHE STRING "Board pinout: murmulator or murmulator2")
-set(PICO_PLATFORM rp2350 CACHE STRING "Processor: rp2040 or rp2350 (ARM)")
+set(PICO_BOARD murmulator CACHE STRING "Board pinout: murmulator or murmulator2")
+set(PICO_PLATFORM rp2040 CACHE STRING "Processor: rp2040 or rp2350 (ARM)")
 set(MURM_VIDEO vga-hdmi-tft CACHE STRING "Video backend")
 set_property(CACHE MURM_VIDEO PROPERTY STRINGS vga-hdmi-tft composite soft-composite)
 
@@ -58,7 +58,7 @@ else()
 endif()
 
 include(pico_sdk_import.cmake)
-project(murmulator VERSION 0.96.21 LANGUAGES C CXX ASM)
+project(murmulator VERSION 0.96.22 LANGUAGES C CXX ASM)
 
 set(VERSION_MAJOR ${PROJECT_VERSION_MAJOR})
 set(VERSION_MINOR ${PROJECT_VERSION_MINOR})
